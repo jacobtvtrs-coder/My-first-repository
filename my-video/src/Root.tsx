@@ -16,6 +16,7 @@ const REELS = [
   "reel4-loop",
   "reel5-bw-to-color",
   "reel6-double",
+  "reel7-strobe",
 ];
 
 // Each <Composition> is an entry in the sidebar!

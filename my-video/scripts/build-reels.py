@@ -71,7 +71,89 @@ REELS = {
             ("IMG_3320", 2.60, 4.30, dict(zoom="out", speed=0.8)),
         ],
     },
+    # 2. Client A curl transformation: side-profile hook -> flat "before" ->
+    #    finger styling -> spray -> finished curls. Clean, bright, slightly cool.
+    "reel2-curls": {
+        "grade": dict(brightness=1.04, contrast=1.04, saturate=0.95, warmth=-0.1, vignette=0.15, grain=0.25),
+        "focus": "50% 33%",
+        "shots": [
+            ("IMG_3257", 0.30, 1.60, dict(zoom="in", vol=0.2)),
+            ("IMG_3255.1o1P", 0.50, 2.00, dict(t="flash", vol=0.3)),
+            ("IMG_3252", 1.00, 2.20, dict(vol=0.3)),
+            ("IMG_3255.1o1P", 7.00, 8.40, dict(t="zoom", vol=0.5)),
+            ("IMG_3255.1JR5", 1.00, 2.30, dict(vol=0.5)),
+            ("IMG_3255.1Oxv", 0.50, 1.70, dict(zoom="punch", vol=0.5)),
+            ("IMG_3255.1JR5", 6.00, 7.30, dict(vol=0.5)),
+            ("IMG_3256.1c_-", 9.00, 10.40, dict(vol=0.5)),
+            ("IMG_3256.1OHV", 13.00, 14.40, dict(t="zoom", vol=0.5)),
+            ("IMG_3256.1vNp", 6.50, 8.50, dict(t="flash", zoom="in", vol=0.2)),
+            ("IMG_3256.1bkt", 0.00, 1.50, dict(vol=0.2)),
+            ("IMG_3257", 2.00, 4.30, dict(zoom="out", vol=0.2)),
+        ],
+    },
+    # 5. Black & white process in fast cuts with zoom transitions, popping
+    #    into colour on the reveal. Punchy, high contrast.
+    "reel5-bw-to-color": {
+        "grade": dict(brightness=1.0, contrast=1.12, saturate=1.1, warmth=0.1, vignette=0.35, grain=0.45),
+        "shots": [
+            ("IMG_3276", 1.00, 2.00, dict(bw=True, vol=0.3)),
+            ("IMG_3298", 1.00, 1.90, dict(bw=True, t="zoom", vol=0.7)),
+            ("IMG_3307", 2.00, 2.90, dict(bw=True, vol=0.7)),
+            ("IMG_3298", 16.00, 16.90, dict(bw=True, t="zoom", vol=0.7)),
+            ("IMG_3300", 3.00, 3.80, dict(bw=True, vol=0.7)),
+            ("IMG_3307", 9.00, 9.80, dict(bw=True, t="zoom", vol=0.7)),
+            ("IMG_3303", 3.00, 3.80, dict(bw=True, zoom="punch", vol=0.7)),
+            ("IMG_3279", 5.00, 5.90, dict(bw=True, t="zoom", vol=0.6)),
+            ("IMG_3322", 4.00, 5.00, dict(bw=True, vol=0.5)),
+            ("IMG_3318", 4.00, 7.00, dict(t="flash", zoom="in", vol=0.2)),
+            ("IMG_3324", 2.00, 4.00, dict(vol=0.2)),
+            ("A9C12", 9.00, 12.00, dict(zoom="out", vol=0.0)),
+        ],
+    },
+    # 6. Double feature: both clients intercut, fast, warm and bright.
+    "reel6-double": {
+        "grade": dict(brightness=1.05, contrast=1.0, saturate=1.0, warmth=0.25, vignette=0.2, grain=0.2),
+        "shots": [
+            ("IMG_3256.1vNp", 7.00, 7.90, dict(zoom="punch", focus="50% 33%", vol=0.2)),
+            ("IMG_3312", 2.50, 3.40, dict(zoom="punch", vol=0.2)),
+            ("IMG_3255.1o1P", 1.00, 1.80, dict(t="flash", focus="50% 33%", vol=0.3)),
+            ("IMG_3276", 1.00, 1.80, dict(vol=0.3)),
+            ("IMG_3255.1JR5", 2.00, 2.80, dict(focus="50% 33%", vol=0.5)),
+            ("IMG_3298", 3.00, 3.80, dict(vol=0.6)),
+            ("IMG_3255.1Oxv", 2.00, 2.80, dict(focus="50% 33%", vol=0.5)),
+            ("IMG_3307", 12.00, 12.80, dict(vol=0.6)),
+            ("IMG_3256.1OHV", 14.00, 14.80, dict(focus="50% 33%", vol=0.5)),
+            ("IMG_3278", 2.50, 3.30, dict(vol=0.6)),
+            ("IMG_3257", 0.50, 2.30, dict(t="flash", zoom="in", focus="50% 33%", vol=0.2)),
+            ("IMG_3313", 1.00, 2.80, dict(zoom="in", vol=0.2)),
+            ("IMG_3256.1bkt", 0.00, 1.50, dict(focus="50% 33%", vol=0.2)),
+            ("IMG_3318", 6.00, 8.00, dict(zoom="out", vol=0.2)),
+        ],
+    },
+    # 7. Before / after strobe (Client A, front view): alternating after and
+    #    before, fast at first and slowing down, ending on a held "after".
+    #    Built below from the strobe timing.
+    "reel7-strobe": {
+        "grade": dict(brightness=1.03, contrast=1.08, saturate=1.0, warmth=0.0, vignette=0.3, grain=0.3),
+        "strobe": dict(after=("IMG_3256.1OWy", 0.3), before=("IMG_3255.1o1P", 0.3), focus="50% 33%"),
+    },
 }
+
+# Strobe shot lengths in frames at 30fps (same rhythm as the BarberCuts edit).
+STROBE = [3] * 10 + [4] * 3 + [5] * 5 + [6, 7, 7, 8, 9, 12, 13, 15, 12, 18, 34]
+
+
+def strobe_shots(spec):
+    played = {"after": 0.0, "before": 0.0}
+    shots = []
+    for i, f in enumerate(STROBE):
+        look = "after" if i % 2 == 0 else "before"
+        clip, start = spec[look]
+        a = start + played[look]
+        played[look] += f / 30
+        shots.append((clip, round(a, 4), round(a + f / 30, 4),
+                      dict(focus=spec["focus"], zoom="in" if i == len(STROBE) - 1 else "none")))
+    return shots
 
 
 def resolve(prefix):
@@ -89,11 +171,12 @@ def main():
     for rid in ids:
         spec = REELS[rid]
         shots = []
-        for clip, a, b, o in spec["shots"]:
+        raw = strobe_shots(spec["strobe"]) if "strobe" in spec else spec["shots"]
+        for clip, a, b, o in raw:
             s = {"clip": resolve(clip), "inSec": a, "outSec": b,
                  "zoom": o.get("zoom", "none"), "transition": o.get("t", "cut"),
                  "speed": o.get("speed", 1), "volume": o.get("vol", 0),
-                 "focus": o.get("focus", CLIENT_B_FOCUS)}
+                 "focus": o.get("focus", spec.get("focus", CLIENT_B_FOCUS))}
             if o.get("bw"):
                 s["bw"] = True
             shots.append(s)
