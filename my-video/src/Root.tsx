@@ -6,6 +6,17 @@ import { Cuts, cutsDuration, defaultShots } from "./Cuts";
 import { BarberCuts, barberCutsDuration } from "./BarberCuts";
 import { ClipEdit, CLIP_EDIT_FRAMES } from "./ClipEdit";
 import { VlogEdit, loadVlogEdit } from "./VlogEdit";
+import { BarberReel, loadReel } from "./BarberReel";
+
+// Instagram reels made from the "Barber videos" Drive folder.
+const REELS = [
+  "reel1-result-first",
+  "reel2-curls",
+  "reel3-asmr",
+  "reel4-loop",
+  "reel5-bw-to-color",
+  "reel6-double",
+];
 
 // Each <Composition> is an entry in the sidebar!
 
@@ -123,6 +134,19 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ segments: [], captions: {} }}
         calculateMetadata={loadVlogEdit}
       />
+      {REELS.map((id) => (
+        <Composition
+          key={id}
+          id={id}
+          component={BarberReel}
+          durationInFrames={30}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ reel: id }}
+          calculateMetadata={loadReel}
+        />
+      ))}
     </>
   );
 };
