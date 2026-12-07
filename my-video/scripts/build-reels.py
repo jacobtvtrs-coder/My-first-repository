@@ -22,6 +22,9 @@ OUT = "public/footage/reels"
 
 CLIENT_B_FOCUS = "50% 38%"
 
+# No colour change at all (the reel engine then applies no filter).
+NEUTRAL = dict(brightness=1, contrast=1, saturate=1, warmth=0, vignette=0, grain=0)
+
 REELS = {
     # 1. His signature format: finished cut as the hook -> flash -> the whole
     #    process in quick rhythm cuts -> reveal from several angles.
@@ -136,6 +139,128 @@ REELS = {
     "reel7-strobe": {
         "grade": dict(brightness=1.03, contrast=1.08, saturate=1.0, warmth=0.0, vignette=0.3, grain=0.3),
         "strobe": dict(after=("IMG_3256.1OWy", 0.3), before=("IMG_3255.1o1P", 0.3), focus="50% 33%"),
+    },
+    # ---- Mateo client (the "Mateo barber" folder). No colour grade at all:
+    # the footage keeps exactly the colour it has. Hook first, zoom-ins.
+    # M1. Side part summary, like the reference: finished side as the hook,
+    #     then the whole process in quick cuts, back to the result.
+    "mateo1-side-part": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3383", 16.00, 18.50, dict(zoom="in", vol=0.3)),
+            ("IMG_3378_w0", 0.50, 2.00, dict(t="flash", vol=0.4)),
+            ("IMG_3378_w0", 4.00, 5.20, dict(vol=0.6)),
+            ("IMG_3378_w0", 15.50, 16.70, dict(vol=0.6)),
+            ("IMG_3378_w0", 21.00, 22.20, dict(zoom="in", vol=0.6)),
+            ("IMG_3378_w0", 37.50, 38.70, dict(vol=0.6)),
+            ("IMG_3379", 10.00, 11.40, dict(zoom="in", vol=0.6)),
+            ("IMG_3379", 36.00, 37.30, dict(vol=0.6)),
+            ("IMG_3379", 44.00, 45.20, dict(zoom="punch", vol=0.6)),
+            ("IMG_3378_w0", 94.50, 96.00, dict(vol=0.6)),
+            ("IMG_3383", 11.00, 12.40, dict(vol=0.6)),
+            ("IMG_3375", 4.50, 6.00, dict(zoom="in", vol=0.6)),
+            ("IMG_3375", 11.50, 14.50, dict(t="flash", zoom="out", vol=0.3)),
+        ],
+    },
+    # M2. Back design: finished neck design as the hook -> plain back ->
+    #     design being drawn -> final design.
+    "mateo2-back-design": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3381", 0.30, 2.80, dict(zoom="in", vol=0.3)),
+            ("IMG_4915_w0", 1.00, 2.50, dict(t="flash", vol=0.4)),
+            ("IMG_4915_w85", 5.00, 6.30, dict(vol=0.6)),
+            ("IMG_4915_w115", 5.00, 6.20, dict(vol=0.6)),
+            ("IMG_4915_w115", 25.00, 26.20, dict(zoom="punch", vol=0.6)),
+            ("IMG_4915_w170", 5.50, 6.70, dict(vol=0.6)),
+            ("IMG_4915_w170", 15.00, 16.30, dict(zoom="in", vol=0.6)),
+            ("IMG_4915_w170", 25.00, 26.20, dict(vol=0.6)),
+            ("IMG_3381", 15.00, 16.20, dict(vol=0.6)),
+            ("IMG_4915_w290", 10.00, 11.50, dict(zoom="punch", vol=0.6)),
+            ("IMG_3381", 40.00, 41.30, dict(vol=0.6)),
+            ("IMG_3381", 63.00, 65.50, dict(t="flash", zoom="out", vol=0.3)),
+        ],
+    },
+    # M3. Mirror reaction as the hook -> fast process -> the full reveal with
+    #     their real voices ("T'es prêt ?" ... "Impeccable").
+    "mateo3-mirror-reveal": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3386", 19.00, 23.00, dict(zoom="in", vol=1.0)),
+            ("IMG_3378_w0", 0.50, 1.70, dict(t="flash", vol=0.4)),
+            ("IMG_3378_w0", 8.30, 9.10, dict(vol=0.5)),
+            ("IMG_3379", 20.00, 20.80, dict(vol=0.5)),
+            ("IMG_3378_w0", 66.30, 67.10, dict(vol=0.5)),
+            ("IMG_3379", 50.00, 50.80, dict(zoom="punch", vol=0.5)),
+            ("IMG_4915_w170", 15.00, 15.80, dict(vol=0.5)),
+            ("IMG_3383", 12.00, 12.80, dict(vol=0.5)),
+            ("IMG_3385", 9.00, 9.80, dict(vol=0.5)),
+            ("IMG_3384", 72.00, 72.80, dict(vol=0.5)),
+            ("IMG_3386", 13.60, 17.20, dict(t="flash", vol=1.0)),
+            ("IMG_3386", 23.00, 32.50, dict(zoom="in", vol=1.0)),
+        ],
+    },
+    # M4. Result tour: the finished cut from every angle, slow push-ins.
+    "mateo4-result-tour": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3384", 72.00, 75.00, dict(zoom="in", vol=0.3)),
+            ("IMG_3385", 9.00, 12.00, dict(t="flash", vol=0.4)),
+            ("IMG_3375", 0.30, 2.30, dict(zoom="drift", vol=0.3)),
+            ("IMG_3381", 0.50, 2.50, dict(zoom="in", vol=0.3)),
+            ("IMG_3383", 16.00, 18.00, dict(zoom="punch", vol=0.3)),
+            ("IMG_3386", 9.00, 11.50, dict(zoom="in", vol=0.3)),
+            ("IMG_3384", 74.00, 77.00, dict(t="flash", zoom="out", vol=0.3)),
+        ],
+    },
+    # L1. Longer, story-style (natural sound, real banter, fast-forwarded
+    #     process, punch zooms on the funny bits), reaction as the hook.
+    "mateo5-story-long": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3386", 19.00, 23.00, dict(zoom="in", vol=1.0)),
+            ("IMG_3378_w0", 0.00, 3.00, dict(t="flash", vol=0.6)),
+            ("IMG_3378_w0", 46.00, 47.40, dict(zoom="punch", vol=1.0)),
+            ("IMG_3378_w0", 55.40, 61.40, dict(zoom="in", vol=1.0)),
+            ("IMG_3378_w0", 4.00, 8.00, dict(speed=2, vol=0)),
+            ("IMG_3378_w0", 14.00, 20.00, dict(speed=2, vol=0)),
+            ("IMG_3379", 8.00, 16.00, dict(speed=2, vol=0)),
+            ("IMG_3379", 34.00, 44.00, dict(speed=2, zoom="in", vol=0)),
+            ("IMG_3378_w255", 5.50, 9.00, dict(zoom="punch", vol=1.0)),
+            ("IMG_3378_w295", 5.00, 11.00, dict(speed=2, vol=0)),
+            ("IMG_3375", 4.00, 14.60, dict(zoom="in", vol=1.0)),
+            ("IMG_4915_w170", 5.00, 20.00, dict(t="flash", speed=3, vol=0)),
+            ("IMG_3381", 0.30, 3.00, dict(zoom="in", vol=0.4)),
+            ("IMG_3385", 4.50, 12.50, dict(vol=1.0)),
+            ("IMG_3386", 13.60, 19.00, dict(t="flash", vol=1.0)),
+            ("IMG_3386", 19.00, 23.00, dict(zoom="punch", vol=1.0)),
+            ("IMG_3386", 23.00, 32.50, dict(zoom="in", vol=1.0)),
+            ("IMG_3384", 72.00, 77.00, dict(zoom="out", vol=0.4)),
+        ],
+    },
+    # L2. Longer, chronological with the real sounds; back design as the
+    #     hook, ends on the front view and "Impeccable".
+    "mateo6-session-long": {
+        "grade": NEUTRAL,
+        "shots": [
+            ("IMG_3381", 0.30, 3.00, dict(zoom="in", vol=0.4)),
+            ("IMG_3386", 0.10, 3.10, dict(t="flash", vol=1.0)),
+            ("IMG_4915_w0", 1.00, 4.00, dict(vol=0.6)),
+            ("IMG_3378_w0", 8.00, 12.00, dict(zoom="in", vol=0.8)),
+            ("IMG_3378_w0", 21.00, 24.00, dict(vol=0.8)),
+            ("IMG_3379", 8.00, 12.00, dict(zoom="in", vol=0.8)),
+            ("IMG_3379", 36.00, 40.00, dict(vol=0.8)),
+            ("IMG_3383", 11.00, 14.00, dict(zoom="punch", vol=0.8)),
+            ("IMG_4915_w115", 5.00, 9.00, dict(vol=0.8)),
+            ("IMG_4915_w170", 15.00, 19.00, dict(zoom="in", vol=0.8)),
+            ("IMG_4915_w290", 10.00, 14.00, dict(vol=0.8)),
+            ("IMG_3384", 9.00, 13.00, dict(vol=1.0)),
+            ("IMG_3384", 24.00, 28.80, dict(zoom="in", vol=1.0)),
+            ("IMG_3386", 9.00, 11.00, dict(t="flash", vol=0.6)),
+            ("IMG_3386", 28.50, 32.50, dict(zoom="in", vol=1.0)),
+            ("IMG_3375", 0.30, 2.50, dict(zoom="drift", vol=0.4)),
+            ("IMG_3381", 63.00, 65.50, dict(zoom="out", vol=0.4)),
+        ],
     },
 }
 

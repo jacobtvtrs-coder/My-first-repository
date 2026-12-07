@@ -17,6 +17,12 @@ const REELS = [
   "reel5-bw-to-color",
   "reel6-double",
   "reel7-strobe",
+  "mateo1-side-part",
+  "mateo2-back-design",
+  "mateo3-mirror-reveal",
+  "mateo4-result-tour",
+  "mateo5-story-long",
+  "mateo6-session-long",
 ];
 
 // Each <Composition> is an entry in the sidebar!

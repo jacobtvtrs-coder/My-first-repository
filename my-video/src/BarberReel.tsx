@@ -110,13 +110,23 @@ const Shot: React.FC<{ shot: ReelShot; grade: Grade }> = ({ shot, grade }) => {
 
   const sat = shot.bw ? 0 : grade.saturate;
   const warm = grade.warmth;
-  const filter = [
-    `brightness(${grade.brightness})`,
-    `contrast(${grade.contrast})`,
-    `saturate(${sat})`,
-    warm > 0 ? `sepia(${0.18 * warm})` : `hue-rotate(${warm * 8}deg)`,
-    blur > 0 ? `blur(${blur}px)` : "",
-  ].join(" ");
+  // A neutral grade leaves the footage's own colour untouched (no filter).
+  const neutral =
+    grade.brightness === 1 && grade.contrast === 1 && sat === 1 && warm === 0;
+  const filter =
+    [
+      neutral ? "" : `brightness(${grade.brightness})`,
+      neutral ? "" : `contrast(${grade.contrast})`,
+      neutral ? "" : `saturate(${sat})`,
+      neutral
+        ? ""
+        : warm > 0
+          ? `sepia(${0.18 * warm})`
+          : `hue-rotate(${warm * 8}deg)`,
+      blur > 0 ? `blur(${blur}px)` : "",
+    ]
+      .join(" ")
+      .trim() || "none";
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
