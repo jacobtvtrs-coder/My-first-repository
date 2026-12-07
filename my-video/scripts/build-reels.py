@@ -204,13 +204,13 @@ REELS = {
     "mateo4-result-tour": {
         "grade": NEUTRAL,
         "shots": [
-            ("IMG_3384", 72.00, 75.00, dict(zoom="in", vol=0.3)),
+            ("IMG_3384", 71.00, 74.00, dict(zoom="in", vol=0.3)),
             ("IMG_3385", 9.00, 12.00, dict(t="flash", vol=0.4)),
             ("IMG_3375", 0.30, 2.30, dict(zoom="drift", vol=0.3)),
             ("IMG_3381", 0.50, 2.50, dict(zoom="in", vol=0.3)),
             ("IMG_3383", 16.00, 18.00, dict(zoom="punch", vol=0.3)),
             ("IMG_3386", 9.00, 11.50, dict(zoom="in", vol=0.3)),
-            ("IMG_3384", 74.00, 77.00, dict(t="flash", zoom="out", vol=0.3)),
+            ("IMG_3375", 11.50, 14.50, dict(t="flash", zoom="out", vol=0.3)),
         ],
     },
     # L1. Longer, story-style (natural sound, real banter, fast-forwarded
@@ -235,7 +235,7 @@ REELS = {
             ("IMG_3386", 13.60, 19.00, dict(t="flash", vol=1.0)),
             ("IMG_3386", 19.00, 23.00, dict(zoom="punch", vol=1.0)),
             ("IMG_3386", 23.00, 32.50, dict(zoom="in", vol=1.0)),
-            ("IMG_3384", 72.00, 77.00, dict(zoom="out", vol=0.4)),
+            ("IMG_3384", 71.00, 75.50, dict(zoom="out", vol=0.4)),
         ],
     },
     # L2. Longer, chronological with the real sounds; back design as the
